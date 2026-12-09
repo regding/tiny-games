@@ -162,6 +162,7 @@
       var empty = document.getElementById('microEmpty');
       var count = document.getElementById('microCount');
       var active = 'all';
+      var initialCat = new URLSearchParams(location.search).get('category');
 
       count.textContent = String(list.length);
       var gameCount = document.getElementById('gameCount');
@@ -191,6 +192,11 @@
       filters.appendChild(makeButton('all', '全部'));
       catKeys.forEach(function (key) {
         if (key !== 'all') filters.appendChild(makeButton(key, cats[key] || key));
+      });
+
+      if (initialCat && catKeys.indexOf(initialCat) !== -1) active = initialCat;
+      Array.prototype.forEach.call(filters.children, function (c) {
+        c.classList.toggle('is-on', c.dataset.cat === active);
       });
 
       function rgbOf(hex) {
@@ -232,6 +238,13 @@
 
       search.addEventListener('input', render);
       render();
+
+      if (initialCat && catKeys.indexOf(initialCat) !== -1) {
+        setTimeout(function () {
+          var games = document.getElementById('games');
+          if (games) games.scrollIntoView();
+        }, 80);
+      }
 
       var randomBtn = document.getElementById('randomGame');
       if (randomBtn) randomBtn.addEventListener('click', function () {
