@@ -1,0 +1,23 @@
+{
+  "name": "tiny-games",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A collection of 100 browser microgames plus ECHO, a sonar maze. No dependencies, no build step.",
+  "homepage": "https://regding.github.io/tiny-games/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/regding/tiny-games.git"
+  },
+  "scripts": {
+    "test": "node --test tests/echo-core.test.js",
+    "check": "node scripts/check-games.js",
+    "check:mobile": "node scripts/check-games.js --mobile",
+    "check:static": "node scripts/check-static.js",
+    "serve": "node scripts/serve.js",
+    "cover": "node scripts/generate-cover.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

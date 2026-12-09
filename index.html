@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070b">
+  <title>TINY GAMES — 100 个即开即玩的浏览器微型游戏</title>
+  <meta name="description" content="TINY GAMES 是一个包含 100 个微型游戏与旗舰声呐迷宫 ECHO 的浏览器游戏合集。无需安装或登录，支持手机触屏。">
+  <meta property="og:title" content="TINY GAMES — 100 个浏览器微型游戏">
+  <meta property="og:description" content="100 个即开即玩的微型游戏，加上声呐迷宫 ECHO。无需安装或登录，支持手机触屏。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/echo-cover.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070b'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ffd166'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%2356e2ff' stroke-opacity='.85' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%2356e2ff' stroke-opacity='.35' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="ambient ambient--one" aria-hidden="true"></div>
+  <div class="ambient ambient--two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="./">
+      <span class="brand__dot" aria-hidden="true"></span>
+      TINY<span class="brand__thin">GAMES</span>
+    </a>
+    <nav class="site-nav">
+      <a href="#games">游戏库</a>
+      <a href="#about">关于</a>
+      <a class="site-nav__gh" href="https://github.com/regding/tiny-games" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="hero__eyebrow"><span></span> TINY GAMES · 100 GAMES</p>
+      <h1 class="hero__title">
+        100 个微型游戏，<br>
+        <span class="hero__accent">打开即玩</span>。
+      </h1>
+      <p class="hero__lede">
+        无需登录，无需安装。全部运行在浏览器里，<br>
+        支持手机触屏，进度保存在本地。
+      </p>
+      <a class="hero__cta" href="#games">
+        <span class="hero__cta-label">浏览游戏库</span>
+        <span class="hero__cta-game">100 款 · 全部可玩</span>
+        <span class="hero__cta-arrow" aria-hidden="true">→</span>
+      </a>
+      <div class="hero__meta">
+        <span>100 MICROGAMES</span>
+        <span>+ ECHO</span>
+        <span>NO INSTALL · NO LOGIN</span>
+      </div>
+    </section>
+
+    <section class="games" id="games">
+      <div class="section-head">
+        <span class="section-head__index">01</span>
+        <h2 class="section-head__title">游戏库</h2>
+        <span class="section-head__rule" aria-hidden="true"></span>
+        <span class="section-head__count" id="gameCount">101 款 · 全部可玩</span>
+      </div>
+
+      <a class="game-card" href="games/echo/">
+        <div class="game-card__art">
+          <img src="assets/echo-cover.svg" alt="ECHO 回声：黑暗迷宫中的声呐光圈与一名猎手" width="1200" height="760" loading="eager">
+          <span class="game-card__badge">PLAY</span>
+          <span class="game-card__ring" aria-hidden="true"></span>
+        </div>
+        <div class="game-card__body">
+          <div class="game-card__top">
+            <span class="game-card__no">No.001</span>
+            <span class="game-card__status">旗舰作品</span>
+          </div>
+          <h3 class="game-card__title">ECHO <span>回声</span></h3>
+          <p class="game-card__desc">
+            在完全黑暗的迷宫里，用声呐照亮前路，收集碎片并避开猎手。
+            每一次回声都会暴露你的位置。
+          </p>
+          <div class="game-card__tags">
+            <span>声呐</span>
+            <span>潜行</span>
+            <span>迷宫</span>
+            <span>单局 3 分钟</span>
+          </div>
+          <div class="game-card__foot">
+            <span class="game-card__play">开始游戏 <span aria-hidden="true">→</span></span>
+            <span class="game-card__tech">Canvas · WebAudio · 0 deps</span>
+          </div>
+        </div>
+      </a>
+
+      <div class="micro-head" id="micro">
+        <div class="micro-head__left">
+          <span class="micro-head__eyebrow">MICROGAMES · No.002—101</span>
+          <h3 class="micro-head__title">微型游戏合集</h3>
+        </div>
+        <div class="micro-head__count"><b id="microCount">100</b> 款 · 全部可玩</div>
+      </div>
+
+      <div class="micro-tools">
+        <div class="micro-filters" id="microFilters" role="group" aria-label="按类型筛选"></div>
+        <div class="micro-tools__right">
+          <button class="micro-random" id="randomGame" type="button">随机一局 <span aria-hidden="true">↗</span></button>
+          <a class="micro-last" id="lastGame" href="#" hidden>继续上次：<b></b></a>
+          <label class="micro-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="microSearch" type="search" placeholder="搜索游戏…" autocomplete="off" aria-label="搜索游戏">
+          </label>
+        </div>
+      </div>
+
+      <div class="micro-grid" id="microGrid"></div>
+      <p class="micro-empty" id="microEmpty" hidden>没有找到。换个关键词，或者清空筛选。</p>
+    </section>
+
+    <section class="about" id="about">
+      <div class="section-head">
+        <span class="section-head__index">02</span>
+        <h2 class="section-head__title">关于</h2>
+        <span class="section-head__rule" aria-hidden="true"></span>
+      </div>
+      <div class="about__grid">
+        <article class="about__item">
+          <span class="about__no">/ 01</span>
+          <h3>纯前端</h3>
+          <p>原生 Canvas 2D 与 Web Audio，无引擎、无构建步骤、无外部素材。</p>
+        </article>
+        <article class="about__item">
+          <span class="about__no">/ 02</span>
+          <h3>零依赖</h3>
+          <p>不加载第三方脚本，不需要账号，不收集数据；进度仅保存在浏览器本地。</p>
+        </article>
+        <article class="about__item">
+          <span class="about__no">/ 03</span>
+          <h3>移动端适配</h3>
+          <p>触屏操作，横屏、竖屏与方形布局自适应，支持全屏游玩。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__left">
+      <span>TINY GAMES</span>
+      <span class="site-footer__dim">© 2026 regding · MIT</span>
+    </div>
+    <div class="site-footer__right">
+      <a href="https://github.com/regding/tiny-games" target="_blank" rel="noopener">源代码</a>
+      <a href="games/echo/">ECHO 回声</a>
+    </div>
+  </footer>
+
+  <script src="micro/manifest.js"></script>
+  <script>
+    (function () {
+      var list = (window.TINY_MANIFEST || []).slice().sort(function (a, b) { return a.no - b.no; });
+      var cats = window.TINY_CATEGORIES || {};
+      var grid = document.getElementById('microGrid');
+      var filters = document.getElementById('microFilters');
+      var search = document.getElementById('microSearch');
+      var empty = document.getElementById('microEmpty');
+      var count = document.getElementById('microCount');
+      var active = 'all';
+
+      count.textContent = String(list.length);
+      var gameCount = document.getElementById('gameCount');
+      if (gameCount) gameCount.textContent = (list.length + 1) + ' 款 · 全部可玩';
+
+      var catKeys = ['all'];
+      list.forEach(function (g) {
+        if (catKeys.indexOf(g.category) === -1) catKeys.push(g.category);
+      });
+
+      function makeButton(key, label) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'micro-filter' + (key === active ? ' is-on' : '');
+        b.dataset.cat = key;
+        b.textContent = label;
+        b.addEventListener('click', function () {
+          active = key;
+          Array.prototype.forEach.call(filters.children, function (c) {
+            c.classList.toggle('is-on', c.dataset.cat === key);
+          });
+          render();
+        });
+        return b;
+      }
+
+      filters.appendChild(makeButton('all', '全部'));
+      catKeys.forEach(function (key) {
+        if (key !== 'all') filters.appendChild(makeButton(key, cats[key] || key));
+      });
+
+      function rgbOf(hex) {
+        var h = (hex || '#59e6ff').replace('#', '');
+        if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+        var n = parseInt(h, 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(',');
+      }
+
+      function render() {
+        var q = search.value.trim().toLowerCase();
+        var frag = document.createDocumentFragment();
+        var n = 0;
+        list.forEach(function (g) {
+          if (active !== 'all' && g.category !== active) return;
+          var hay = (g.title + ' ' + g.cn + ' ' + g.tagline + ' ' + (cats[g.category] || '')).toLowerCase();
+          if (q && hay.indexOf(q) === -1) return;
+          n++;
+          var a = document.createElement('a');
+          a.className = 'micro-card';
+          a.href = 'play.html?game=' + encodeURIComponent(g.id);
+          a.style.setProperty('--card', g.accent);
+          a.style.setProperty('--card-rgb', rgbOf(g.accent));
+          a.innerHTML =
+            '<div class="micro-card__top">' +
+              '<span class="micro-card__no">No.' + String(g.no).padStart(3, '0') + '</span>' +
+              '<span class="micro-card__glyph">' + (g.glyph || '◆') + '</span>' +
+            '</div>' +
+            '<h4 class="micro-card__title">' + g.title + '</h4>' +
+            '<p class="micro-card__cn">' + g.cn + ' · ' + (cats[g.category] || '') + '</p>' +
+            '<p class="micro-card__tag">' + g.tagline + '</p>' +
+            '<span class="micro-card__play">开始 <span aria-hidden="true">→</span></span>';
+          frag.appendChild(a);
+        });
+        grid.innerHTML = '';
+        grid.appendChild(frag);
+        empty.hidden = n > 0;
+      }
+
+      search.addEventListener('input', render);
+      render();
+
+      var randomBtn = document.getElementById('randomGame');
+      if (randomBtn) randomBtn.addEventListener('click', function () {
+        if (!list.length) return;
+        var pick = list[Math.floor(Math.random() * list.length)];
+        location.href = 'play.html?game=' + encodeURIComponent(pick.id);
+      });
+
+      var lastEl = document.getElementById('lastGame');
+      if (lastEl) {
+        try {
+          var lastId = localStorage.getItem('tinygames.last');
+          var lastMeta = list.filter(function (g) { return g.id === lastId; })[0];
+          if (lastMeta) {
+            lastEl.href = 'play.html?game=' + encodeURIComponent(lastMeta.id);
+            lastEl.querySelector('b').textContent = lastMeta.title;
+            lastEl.hidden = false;
+          }
+        } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>

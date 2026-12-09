@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04060a">
+  <title>ECHO 回声 — TINY GAMES</title>
+  <meta name="description" content="ECHO 回声：一款声呐迷宫小游戏。你什么都看不见，每次敲响声呐都会照亮迷宫，也会把猎手引向你。">
+  <meta property="og:title" content="ECHO 回声 — 一款声呐迷宫小游戏">
+  <meta property="og:description" content="黑暗里，声音是你唯一的光。每次回声都会暴露你的位置。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../../assets/echo-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304060a'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ffd166'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%2356e2ff' stroke-opacity='.85' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%2356e2ff' stroke-opacity='.35' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game" aria-label="ECHO 回声游戏区域"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <div class="hud">
+    <div class="hud__group">
+      <div class="stat">
+        <span class="stat__label">DEPTH</span>
+        <span class="stat__value" id="depthVal">01</span>
+      </div>
+      <span class="divider" aria-hidden="true"></span>
+      <div class="stat">
+        <span class="stat__label">SHARDS</span>
+        <div class="pips" id="shardPips" aria-label="回声碎片">
+          <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+        </div>
+      </div>
+    </div>
+    <div class="hud__group">
+      <div class="stat">
+        <span class="stat__label">BEST</span>
+        <span class="stat__value" id="bestVal">00</span>
+      </div>
+      <button class="audio-btn" id="muteBtn" type="button">AUDIO ON</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="overlay" id="menuOverlay">
+    <div class="menu">
+      <p class="eyebrow">TINY GAMES · No.001</p>
+      <h1 class="logo">ECHO<span class="logo__cn">回声</span></h1>
+      <p class="tagline">黑暗里，声音是你唯一的光。</p>
+      <p class="intro">敲响声呐，照亮迷宫，收集四枚碎片。<br>但每一次回声，都会把它引向你。</p>
+      <button class="btn" id="playBtn" type="button">潜入黑暗 <span class="btn__arrow">→</span></button>
+      <div class="keys">
+        <span><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</span>
+        <span><kbd>空格</kbd> / <kbd>点击</kbd> 声呐</span>
+        <span><kbd>P</kbd> 暂停</span>
+        <span class="keys__touch">拖动移动 · 轻点声呐</span>
+      </div>
+      <p class="back"><a href="../../index.html">← 返回游戏库</a></p>
+    </div>
+  </div>
+
+  <div class="overlay overlay--soft" id="pauseOverlay">
+    <div class="panel">
+      <p class="eyebrow">PAUSED</p>
+      <h2 class="panel__title">屏住呼吸</h2>
+      <p class="panel__text">黑暗也在等你。</p>
+      <div class="panel__actions">
+        <button class="btn" id="resumeBtn" type="button">继续下潜</button>
+        <button class="btn btn--ghost" id="pauseRestartBtn" type="button">重新开始</button>
+      </div>
+      <p class="panel__hint"><kbd>P</kbd> / <kbd>Esc</kbd> 继续 · <kbd>R</kbd> 重开</p>
+    </div>
+  </div>
+
+  <div class="overlay overlay--soft" id="deadOverlay">
+    <div class="panel panel--danger">
+      <p class="eyebrow eyebrow--danger">SIGNAL LOST</p>
+      <h2 class="panel__title">黑暗吞没了你</h2>
+      <p class="panel__text">你在第 <b id="deadDepth">1</b> 层停下了呼吸。</p>
+      <p class="panel__sub">最深纪录 <b id="deadBest">1</b> 层</p>
+      <div class="panel__actions">
+        <button class="btn btn--danger" id="retryBtn" type="button">再潜一次</button>
+      </div>
+      <p class="panel__hint"><kbd>R</kbd> / <kbd>Enter</kbd> 重新开始</p>
+    </div>
+  </div>
+
+  <div class="overlay overlay--soft" id="clearOverlay">
+    <div class="panel panel--clear">
+      <p class="eyebrow eyebrow--clear">DEPTH CLEARED</p>
+      <h2 class="panel__title">第 <span id="clearDepth">1</span> 层 · 已逃离</h2>
+      <p class="panel__text">更深的黑暗正在回响。</p>
+      <div class="loader" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <div class="touch-stick" id="touchStick" aria-hidden="true">
+    <div class="stick__ring"></div>
+    <div class="stick__knob"></div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
